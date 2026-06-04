@@ -1,0 +1,11 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  datasource:
+    url: jdbc:postgresql://localhost:5432/db_elearning
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: qwer
+  application:
+    name: elearning
