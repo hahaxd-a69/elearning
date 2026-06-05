@@ -1,27 +1,14 @@
 package co.istad.haha.elearning.features.category;
 
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
 
-@Component
-public class CategoryMapper {
+@Mapper(componentModel = "spring")
+public interface CategoryMapper {
 
-    public Category fromRequest(CategoryRequest request) {
-        Category category = new Category();
-        category.setName(request.name());
-        category.setIcon(request.icon());
-        return category;
-    }
+    Category fromRequest(CategoryRequest request);
 
-    public CategoryResponse toResponse(Category category) {
-        return new CategoryResponse(
-                category.getId(),
-                category.getName(),
-                category.getIcon()
-        );
-    }
+    CategoryResponse toResponse(Category category);
 
-    public void updateFromRequest(CategoryRequest request, Category category) {
-        category.setName(request.name());
-        category.setIcon(request.icon());
-    }
+    void updateFromRequest(CategoryRequest request, @MappingTarget Category category);
 }
