@@ -1,5 +1,6 @@
 package co.istad.haha.elearning.features.video;
 
+import co.istad.haha.elearning.config.auditing.BasedEntity;
 import co.istad.haha.elearning.features.comment.Comment;
 import co.istad.haha.elearning.features.course.Course;
 import jakarta.persistence.*;
@@ -14,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "videos")
-public class Video {
+public class Video extends BasedEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

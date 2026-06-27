@@ -1,9 +1,10 @@
 package co.istad.haha.elearning.features.category;
 
+import co.istad.haha.elearning.features.category.dto.CategoryRequest;
+import co.istad.haha.elearning.features.category.dto.CategoryResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -13,38 +14,36 @@ public class CategoryController {
 
     private final CategoryService categoryService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public CategoryResponse create(@Valid @RequestBody CategoryRequest request) {
-        return categoryService.create(request);
+    @GetMapping
+    public Page<CategoryResponse> findCategories(
+            @RequestParam(required = false, defaultValue = "0") int pageNumber,
+            @RequestParam(required = false, defaultValue = "25") int pageSize
+    ) {
+        return categoryService.findCategories(pageNumber, pageSize);
     }
 
-    @GetMapping
-    public Page<CategoryResponse> findAll(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size,
-            @RequestParam(defaultValue = "id") String sortBy,
-            @RequestParam(defaultValue = "asc") String sortDir
-    ) {
-        return categoryService.findAll(page, size, sortBy, sortDir);
-    }
 
     @GetMapping("/{id}")
-    public CategoryResponse findById(@PathVariable Integer id) {
-        return categoryService.findById(id);
+    public CategoryResponse findCategoryById(@PathVariable Integer id) {
+        return categoryService.findCategoryById(id);
     }
+
+
+    @PostMapping
+    public CategoryResponse createCategory(@Valid @RequestBody CategoryRequest categoryRequest) {
+        return categoryService.createCategory(categoryRequest);
+    }
+
 
     @PutMapping("/{id}")
-    public CategoryResponse update(
-            @PathVariable Integer id,
-            @Valid @RequestBody CategoryRequest request
-    ) {
-        return categoryService.update(id, request);
+    public CategoryResponse updateCategory(@PathVariable Integer id, @Valid @RequestBody CategoryRequest categoryRequest) {
+        return categoryService.updateCategory(id, categoryRequest);
     }
 
+
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Integer id) {
-        categoryService.delete(id);
+    public void deleteCategory(@PathVariable Integer id) {
+        categoryService.deleteCategory(id);
     }
+
 }

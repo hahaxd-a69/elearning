@@ -5,4 +5,5 @@ import co.istad.haha.elearning.features.course.dto.CreateCourseRequest;
 
 public interface CourseService {
     CourseResponse createCourse(CreateCourseRequest createCourseRequest);
+
 }

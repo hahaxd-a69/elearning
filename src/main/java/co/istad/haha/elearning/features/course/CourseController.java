@@ -5,6 +5,8 @@ import co.istad.haha.elearning.features.course.dto.CreateCourseRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -14,11 +16,12 @@ public class CourseController {
 
     private final CourseService courseService;
 
-    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
+    @PostMapping
     public CourseResponse createCourse(
             @Valid @RequestBody CreateCourseRequest createCourseRequest
     ) {
         return courseService.createCourse(createCourseRequest);
     }
+
 }

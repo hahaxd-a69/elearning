@@ -1,14 +1,15 @@
 package co.istad.haha.elearning.features.category;
 
+import co.istad.haha.elearning.features.category.dto.CategoryRequest;
+import co.istad.haha.elearning.features.category.dto.CategoryResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface CategoryMapper {
 
-    Category fromRequest(CategoryRequest request);
+    Category categoryRequestToCategory(CategoryRequest categoryRequest);
 
-    CategoryResponse toResponse(Category category);
+    CategoryResponse categoryToCategoryResponse(Category category);
 
-    void updateFromRequest(CategoryRequest request, @MappingTarget Category category);
 }

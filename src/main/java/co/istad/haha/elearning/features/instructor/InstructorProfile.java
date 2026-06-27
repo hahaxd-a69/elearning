@@ -1,5 +1,6 @@
 package co.istad.haha.elearning.features.instructor;
 
+import co.istad.haha.elearning.config.auditing.BasedEntity;
 import co.istad.haha.elearning.features.course.Course;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -16,7 +17,12 @@ import java.util.List;
 @NoArgsConstructor
 @Entity
 @Table(name = "instructor_profiles")
-public class InstructorProfile {
+public class InstructorProfile extends BasedEntity {
+
+    public InstructorProfile(String userId) {
+        this.userId = userId;
+    }
+
     @Id
     private String userId;
 
@@ -25,7 +31,6 @@ public class InstructorProfile {
     private String phoneNumber;
     private String githubLink;
     private String facebookLink;
-
 
     @OneToMany(mappedBy = "instructorProfile")
     private List<Course> courses;

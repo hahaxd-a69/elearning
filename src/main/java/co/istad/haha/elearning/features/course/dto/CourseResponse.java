@@ -1,6 +1,6 @@
 package co.istad.haha.elearning.features.course.dto;
 
-import co.istad.haha.elearning.features.category.CategoryResponse;
+import co.istad.haha.elearning.features.category.dto.CategoryResponse;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

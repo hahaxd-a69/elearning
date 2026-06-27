@@ -1,71 +1,81 @@
 package co.istad.haha.elearning.features.category;
 
+import co.istad.haha.elearning.features.category.dto.CategoryRequest;
+import co.istad.haha.elearning.features.category.dto.CategoryResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.*;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
 
     @Override
-    public CategoryResponse create(CategoryRequest request) {
-        if (categoryRepository.existsByName(request.name())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT, "Category name already exists"
-            );
+    public CategoryResponse createCategory(CategoryRequest categoryRequest) {
+        log.info("createCategory: {}", categoryRequest);
+
+        if (categoryRepository.existsByName(categoryRequest.name())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Category is existed!");
         }
-        Category category = categoryMapper.fromRequest(request);
-        category.setIsDeleted(false);
+
+        Category category = categoryMapper.categoryRequestToCategory(categoryRequest);
+
         category = categoryRepository.save(category);
-        return categoryMapper.toResponse(category);
+
+        return categoryMapper.categoryToCategoryResponse(category);
     }
 
     @Override
-    public Page<CategoryResponse> findAll(int page, int size, String sortBy, String sortDir) {
-        Sort sort = sortDir.equalsIgnoreCase("desc")
-                ? Sort.by(sortBy).descending()
-                : Sort.by(sortBy).ascending();
-
-        Pageable pageable = PageRequest.of(page, size, sort);
-        return categoryRepository.findAllByIsDeletedFalse(pageable)
-                .map(categoryMapper::toResponse);
+    public Page<CategoryResponse> findCategories(int pageNumber, int pageSize) {
+        Sort sortById = Sort.by(Sort.Direction.DESC, "id");
+        PageRequest pageRequest = PageRequest.of(pageNumber, pageSize, sortById);
+        return categoryRepository
+                .findAll(pageRequest)
+                .map(categoryMapper::categoryToCategoryResponse);
     }
 
     @Override
-    public CategoryResponse findById(Integer id) {
-        Category category = categoryRepository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Category not found with id: " + id
-                ));
-        return categoryMapper.toResponse(category);
+    public CategoryResponse findCategoryById(Integer categoryId) {
+        return categoryRepository
+                .findById(categoryId)
+                .map(categoryMapper::categoryToCategoryResponse)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found!"));
     }
 
     @Override
-    public CategoryResponse update(Integer id, CategoryRequest request) {
-        Category category = categoryRepository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Category not found with id: " + id
-                ));
+    public CategoryResponse updateCategory(Integer id, CategoryRequest categoryRequest) {
+        log.info("updateCategory: {}", categoryRequest);
 
-        categoryMapper.updateFromRequest(request, category);
-        category = categoryRepository.save(category);
-        return categoryMapper.toResponse(category);
+        if (categoryRepository.existsByName(categoryRequest.name())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Category is existed!");
+        }
+
+        Category checkedCategory = categoryRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found!"));
+
+        checkedCategory.setName(categoryRequest.name());
+        checkedCategory.setIsDeleted(categoryRequest.isDeleted());
+
+        checkedCategory = categoryRepository.save(checkedCategory);
+
+        return categoryMapper.categoryToCategoryResponse(checkedCategory);
     }
 
+
     @Override
-    public void delete(Integer id) {
-        Category category = categoryRepository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND, "Category not found with id: " + id
-                ));
-        // Soft delete
-        category.setIsDeleted(true);
-        categoryRepository.save(category);
+    public void deleteCategory(Integer categoryId) {
+        log.info("deleteCategory: {}", categoryId);
+        Category checkedCategory = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Category not found!"));
+        categoryRepository.delete(checkedCategory);
     }
 }

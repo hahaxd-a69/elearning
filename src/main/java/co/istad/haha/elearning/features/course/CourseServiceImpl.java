@@ -4,9 +4,14 @@ import co.istad.haha.elearning.features.category.Category;
 import co.istad.haha.elearning.features.category.CategoryRepository;
 import co.istad.haha.elearning.features.course.dto.CourseResponse;
 import co.istad.haha.elearning.features.course.dto.CreateCourseRequest;
+import co.istad.haha.elearning.features.instructor.InstructorProfile;
+import co.istad.haha.elearning.security.AuthUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -45,8 +50,7 @@ public class CourseServiceImpl implements CourseService{
         course.setStarRating(0F);
         course.setIsDeleted(false);
         course.setIsPublished(false);
-        course.setCreatedAt(LocalDateTime.now());
-        course.setUpdatedAt(LocalDateTime.now());
+        course.setInstructorProfile(new InstructorProfile(AuthUtils.extractUserId()));
 
         course = courseRepository.save(course);
 

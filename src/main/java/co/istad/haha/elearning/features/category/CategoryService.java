@@ -1,11 +1,38 @@
 package co.istad.haha.elearning.features.category;
 
+import co.istad.haha.elearning.features.category.dto.CategoryRequest;
+import co.istad.haha.elearning.features.category.dto.CategoryResponse;
 import org.springframework.data.domain.Page;
 
 public interface CategoryService {
-    CategoryResponse create(CategoryRequest request);
-    Page<CategoryResponse> findAll(int page, int size, String sortBy, String sortDir);
-    CategoryResponse findById(Integer id);
-    CategoryResponse update(Integer id, CategoryRequest request);
-    void delete(Integer id);
+
+    /**
+     * Create category based on category request
+     */
+    CategoryResponse createCategory(CategoryRequest categoryRequest);
+
+
+    /**
+     * Find categories from database by pagination
+     */
+    Page<CategoryResponse> findCategories(int pageNumber, int pageSize);
+
+
+    /**
+     * Find category by ID
+     */
+    CategoryResponse findCategoryById(Integer categoryId);
+
+
+    /**
+     * Update category by ID based on category request
+     */
+    CategoryResponse updateCategory(Integer id, CategoryRequest categoryRequest);
+
+
+    /**
+     * Delete category by ID
+     */
+    void deleteCategory(Integer categoryId);
+
 }
