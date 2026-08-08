@@ -18,6 +18,11 @@ import java.util.List;
 @Entity
 @Table(name = "student_profiles")
 public class StudentProfile extends BasedEntity {
+
+    public StudentProfile(String userId) {
+        this.userId = userId;
+    }
+
     @Id
     private String userId;
 

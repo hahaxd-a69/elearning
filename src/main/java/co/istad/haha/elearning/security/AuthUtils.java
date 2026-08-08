@@ -21,9 +21,17 @@ public final class AuthUtils {
 
         JwtAuthenticationToken jwtAuthenticationToken = (JwtAuthenticationToken) auth;
 
-        IO.print("TEST: " + jwtAuthenticationToken);
-
         return jwtAuthenticationToken.getToken().getSubject();
+    }
+
+    public static Jwt getJwt() {
+        Authentication auth = getAuth();
+
+        if (auth instanceof AnonymousAuthenticationToken) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "You have been forbidden");
+        }
+
+        return ((JwtAuthenticationToken) auth).getToken();
     }
 
     public static String extractJwt() {

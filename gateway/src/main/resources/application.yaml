@@ -1,0 +1,33 @@
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWK_SET_URI:http://localhost:8080/realms/elearning/protocol/openid-connect/certs}
+  application:
+    name: gateway-bff
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: elearning-api
+              uri: ${API_URI:http://localhost:8081}
+              predicates:
+                - Path=/api/**
+            - id: elearning-app
+              uri: ${FRONTEND_ORIGIN:http://localhost:3000}
+              predicates:
+                - Path=/**
+
+keycloak:
+  issuer-uri: ${ISSUER_URI:http://localhost:8080/realms/elearning}
+
+server:
+  port: ${GATEWAY_PORT:8090}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings

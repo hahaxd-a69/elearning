@@ -1,3 +1,10 @@
+.env
+.env.local
+*.env
+!.env.example
+*.sql.gz
+backup*.sql
+
 HELP.md
 .gradle
 build/

@@ -1,19 +1,64 @@
-server:
-  port: 8888
 spring:
+  application:
+    name: elearning
+
+  datasource:
+
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/db_elearning}
+    username: ${SPRING_DATASOURCE_USERNAME:elearning}
+    password: ${SPRING_DATASOURCE_PASSWORD:El34rn1ng_L0cal_Dev}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    show-sql: ${JPA_SHOW_SQL:false}
+
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: "http://localhost:8080/realms/master"
-  jpa:
-    hibernate:
-      ddl-auto: create-drop
-    show-sql: true
-  datasource:
-    url: jdbc:postgresql://localhost:5432/db_elearning
-    driver-class-name: org.postgresql.Driver
-    username: postgres
-    password: qwer
-  application:
-    name: elearning
+
+          jwk-set-uri: ${JWK_SET_URI:http://localhost:8080/realms/elearning/protocol/openid-connect/certs}
+
+  docker:
+    compose:
+      enabled: false
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+
+keycloak:
+  issuer-uri: ${ISSUER_URI:http://localhost:8080/realms/elearning}
+  server-url: ${KC_SERVER_URL:http://localhost:8080}
+  realm: ${KC_REALM:elearning}
+  client-id: ${KC_CLIENT_ID:elearning-api}
+  client-secret: ${KC_CLIENT_SECRET:local-dev-secret-change-me-2f8a1c}
+
+app:
+  cors:
+    allowed-origins: ${FRONTEND_ORIGIN:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.security: ${SECURITY_LOG_LEVEL:INFO}
